@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elite Poultry Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, trustworthy, organic — a well-run family farm, no shouting.
+   IDEA: a farm's own brochure: big framed scenes, cream paper, green ink, yellow price tags.
+   PICTURE: the farm's own photographs — pasture, houses, hatchery, eggs and chicks.
+   COLOUR and TYPE: deep farm green, warm cream, white; logo yellow for actions only; Poppins throughout.
+   LAYOUT: hero scene, about + facts, why us, products, services, gallery, promise, contact, footer. Static — no motion. */
+:root{color-scheme:light;--g:#1e5a32;--g2:#174a29;--gl:#e7efe4;--y:#FFD60A;--cr:#f6f2e8;--ink:#1b2a1f;--mut:#5d6b60;--line:#e3ddcd;--red:#d61f1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 Poppins,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);color:var(--g)}
+h3{font-size:19px;color:var(--g)}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+.sec{padding:clamp(56px,8vw,104px) 0}
+.cream{background:var(--cr)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--g);margin-bottom:12px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 3px #fff3b0}
+.lead{color:var(--mut);margin-top:14px;max-width:34em}
+.center{text-align:center}
+.center .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Poppins,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--y);color:var(--ink)}
+.btn:hover{background:#ffe55a}
+.btn.out{background:transparent;box-shadow:inset 0 0 0 1.5px var(--g);color:var(--g)}
+.btn.out:hover{background:var(--g);color:#fff}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.scene{position:relative;overflow:hidden;border-radius:14px;background:var(--g)}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.hd .logo img{width:96px}
+.hd nav{display:flex;gap:6px;flex-wrap:wrap}
+.hd nav a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px}
+.hd nav a:hover{color:var(--g);background:var(--gl)}
+.menu{display:none}
+
+/* hero */
+.hero{position:relative;min-height:clamp(460px,64vh,620px);display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--g2)}
+.hero .scene{position:absolute;inset:0;border-radius:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,38,20,.92) 0%,rgba(12,38,20,.7) 42%,rgba(12,38,20,0) 75%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(36px,5.2vw,58px);max-width:11em;line-height:1.08}
+.hero p{max-width:30em;margin:18px 0 28px;color:#dfe9df}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.out{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.hero .btn.out:hover{background:#fff;color:var(--g)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.collage{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:end}
+.collage .scene:first-child{aspect-ratio:3/4}
+.collage .scene:last-child{aspect-ratio:4/5;margin-bottom:-30px}
+.feat{display:grid;gap:18px;margin:26px 0 30px}
+.feat>div{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
+.ic{width:52px;height:52px;border-radius:12px;background:var(--y);display:grid;place-items:center}
+.ic svg{width:26px;height:26px}
+.feat h3{font-size:17px}
+.feat p{color:var(--mut);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(56px,7vw,80px);padding-top:34px;border-top:1px solid var(--line)}
+.facts b{display:block;font-size:clamp(26px,3vw,36px);font-weight:600;color:var(--g);line-height:1.1}
+.facts span{font-size:14px;color:var(--mut)}
+
+/* why */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.checks{list-style:none;padding:0;margin:22px 0 30px;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:15px}
+.checks li::before{content:"✓";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font-size:13px;margin-top:2px}
+.stack{position:relative;aspect-ratio:1/1;max-width:520px;justify-self:end;width:100%}
+.stack .scene{position:absolute}
+.stack .a{right:0;top:0;width:68%;height:74%}
+.stack .b{left:0;bottom:0;width:52%;height:56%;border:8px solid #fff;box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
+
+/* products */
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.pc{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.pc .scene{aspect-ratio:4/3;border-radius:0}
+.pc .bd{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc .bd p{color:var(--mut);font-size:14.5px;flex:1}
+.pc .bd .btn{align-self:flex-start;margin-top:8px}
+.pc .bd small{font-size:13px;font-weight:500;color:var(--g)}
+
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.svc-pic{position:relative;padding:0 0 30px 30px}
+.svc-pic::before{content:"";position:absolute;left:0;bottom:0;width:72%;height:80%;background:var(--g);border-radius:14px}
+.svc-pic .scene{position:relative;aspect-ratio:5/4}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 28px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:18px 10px;text-align:center;font-size:14px;font-weight:500;background:#fff;color:var(--g)}
+.tile svg{width:38px;height:38px;margin:0 auto 8px;display:block}
+.tile.on{background:var(--g);color:#fff;border-color:var(--g)}
+
+/* gallery */
+.gh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,210px);gap:14px;margin-top:34px}
+.gal .scene{height:100%}
+.gal .t{grid-row:span 2}
+.gal .w{grid-column:span 2}
+.gal figure{margin:0;position:relative}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--g);font-size:13px;font-weight:500;padding:4px 12px;border-radius:999px}
+
+/* promise */
+.promise{text-align:center}
+.promise blockquote{margin:18px auto 0;max-width:34em;font-size:clamp(18px,2vw,22px);line-height:1.6;color:var(--ink)}
+.promise cite{display:block;margin-top:18px;font-style:normal;font-weight:600;color:var(--g)}
+.promise cite span{font-weight:400;color:var(--mut)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px);position:relative;z-index:2}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form h3{grid-column:1/-1}
+form>p{grid-column:1/-1;color:var(--mut);font-size:14.5px;margin-top:-6px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px Poppins,sans-serif;border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-height:48px;background:var(--cr);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px rgba(30,90,50,.15)}
+textarea{min-height:100px;resize:vertical}
+.done{grid-column:1/-1;background:var(--gl);border-radius:12px;padding:16px;display:none}
+.done.show{display:block}
+.done pre{white-space:pre-wrap;font:14px/1.6 Poppins;margin:8px 0 12px}
+.done .row{display:flex;gap:10px;flex-wrap:wrap}
+.cinfo{background:var(--g);color:#fff;border-radius:14px;padding:clamp(20px,3vw,30px);display:grid;gap:18px;align-content:start}
+.cinfo h3{color:#fff}
+.cinfo dl{margin:0;display:grid;gap:16px}
+.cinfo div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.cinfo .ci{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.cinfo .ci svg{width:20px;height:20px}
+.cinfo dt{font-size:13px;color:#bcd6c2}
+.cinfo dd{margin:0;font-weight:500}
+.cinfo small{font-size:12.5px;color:#bcd6c2}
+
+/* footer */
+footer{background:var(--g);color:#d5e4d8;margin-top:-90px;padding:150px 0 0}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:30px}
+.fg .flogo{width:130px;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);margin-bottom:14px}
+.fg p{font-size:14.5px;max-width:22em}
+footer h4{margin:0 0 14px;color:var(--y);font-size:16px;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--y)}
+.fb{margin-top:46px;border-top:1px solid rgba(255,255,255,.14);padding:18px 0;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media(max-width:960px){
+  .hd nav{display:none}
+  .open .hd nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:76px;background:#fff;padding:10px max(4vw,18px) 18px;border-bottom:1px solid var(--line)}
+  .menu{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:20px;color:var(--g)}
+  .hd .btn{display:none}
+  .about,.why,.svc,.contact{grid-template-columns:minmax(0,1fr)}
+  .stack{justify-self:center}
+  .pg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero::after{background:linear-gradient(0deg,rgba(12,38,20,.92) 0%,rgba(12,38,20,.75) 55%,rgba(12,38,20,.2) 100%)}
+  .hero{align-items:flex-end;padding-bottom:48px}
+}
+@media(max-width:600px){
+  .pg,.fg,form{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
+  .gal .t{grid-row:span 1}
+  .collage .scene:last-child{margin-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap hd">
+    <a class="logo" href="#home"><img src="logo-clear.png" alt="Elite Poultry Hub"></a>
+    <nav aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#products">Products</a><a href="#services">Services</a><a href="#farm">Our farm</a><a href="#contact">Contact</a></nav>
+    <a class="btn sm" href="#contact">Order now →</a>
+    <button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="scene" data-s="freerange"></div>
+  <div class="wrap">
+    <h1>Fresh, natural and wholesome poultry.</h1>
+    <p>Healthy day-old chicks, strong broilers, laying hens, fresh eggs and clean dressed chicken, raised with care on our farm and delivered to your door.</p>
+    <div class="row"><a class="btn" href="#products">View products →</a><a class="btn out" href="#contact">Request a quote</a></div>
+  </div>
+</section>
+
+<section class="sec cream" id="about">
+  <div class="wrap">
+    <div class="about">
+      <div class="collage"><div class="scene" data-s="worker"></div><div class="scene" data-s="chicks"></div></div>
+      <div>
+        <span class="eyebrow">About us</span>
+        <h2>Quality poultry, raised with care and pride.</h2>
+        <p class="lead">Elite Poultry Hub is a one-stop poultry farm. We raise our birds in clean housing on quality feed, check every flock by hand, and sell only what we would happily put on our own table.</p>
+        <div class="feat">
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1e5a32" stroke-width="2" stroke-linecap="round"><path d="M12 22V11M12 11c0-4 3-7 8-7 0 5-3 8-8 7zM12 14c0-3-2-6-7-6 0 4 2 6 7 6z"/></svg></span><div><h3>Natural farming methods</h3><p>Balanced feed, clean water and space to move, every single day.</p></div></div>
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1e5a32" stroke-width="2" stroke-linecap="round"><path d="M12 3c-4 0-6 6-6 10a6 6 0 0 0 12 0c0-4-2-10-6-10z"/></svg></span><div><h3>Quality produce</h3><p>Eggs collected daily and chicken processed cleanly to order.</p></div></div>
+        </div>
+        <a class="btn out" href="#services">Learn more →</a>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>6</b><span>Product lines, from chick to table</span></div>
+      <div><b>Daily</b><span>Egg collection and flock checks</span></div>
+      <div><b>1 hub</b><span>For birds, eggs, meat and feed</span></div>
+      <div><b>Door</b><span>To door delivery or farm pickup</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap why">
+    <div>
+      <span class="eyebrow">Why choose us</span>
+      <h2>Experience excellence in poultry farming.</h2>
+      <p class="lead">Households, restaurants, shops and fellow farmers come to us because they know exactly what they're getting.</p>
+      <ul class="checks">
+        <li>Healthy, vaccinated chicks for a strong start</li>
+        <li>Fresh eggs collected and packed every day</li>
+        <li>Clean, chilled dressed chicken, whole or in portions</li>
+        <li>Friendly advice for new and growing farmers</li>
+      </ul>
+      <a class="btn out" href="#about">About us →</a>
+    </div>
+    <div class="stack"><div class="scene a" data-s="broilers"></div><div class="scene b" data-s="eggs"></div></div>
+  </div>
+</section>
+
+<section class="sec cream" id="products">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Products</span><h2>Quality poultry, straight from the farm.</h2><p class="lead">Everything from your first batch of chicks to tonight's dinner.</p></div>
+    <div class="pg" id="pg"></div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap svc">
+    <div class="svc-pic"><div class="scene" data-s="hatchery"></div></div>
+    <div>
+      <span class="eyebrow">Services</span>
+      <h2>Poultry services you can trust.</h2>
+      <p class="lead">More than a shop: we supply, advise and deliver, so your kitchen, business or own flock is always well stocked.</p>
+      <div class="tiles">
+        <div class="tile on"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10 30c-3-6 0-14 8-15 1-4 5-6 8-4l3 1-3 2c2 6-1 14-8 16z"/><path d="M14 30l-1 5M20 31v4"/></svg>Fresh poultry</div>
+        <div class="tile"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="13" cy="20" rx="6" ry="8"/><ellipse cx="27" cy="20" rx="6" ry="8"/><path d="M5 30h30"/></svg>Egg supply</div>
+        <div class="tile"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="17" cy="14" r="5"/><path d="M22 13l4 1-4 2M10 28c0-6 4-9 9-9s8 3 8 7-4 6-9 6-8-1-8-4z"/></svg>Chick rearing</div>
+        <div class="tile"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 12h20v15H4zM24 17h7l5 5v5H24z"/><circle cx="11" cy="29" r="3"/><circle cx="29" cy="29" r="3"/></svg>Delivery</div>
+      </div>
+      <a class="btn" href="#contact">Book a service →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec cream" id="farm">
+  <div class="wrap">
+    <div class="gh"><div><span class="eyebrow">Gallery</span><h2>Explore our farm.</h2><p class="lead">A look at where your chicks, eggs and chicken come from.</p></div><a class="btn out sm" href="#contact">Visit us →</a></div>
+    <div class="gal">
+      <figure class="t"><div class="scene" data-s="layers"></div><figcaption>Layer house</figcaption></figure>
+      <figure><div class="scene" data-s="freerange"></div><figcaption>Free-range run</figcaption></figure>
+      <figure class="t"><div class="scene" data-s="broiler-house"></div><figcaption>Broiler house</figcaption></figure>
+      <figure><div class="scene" data-s="eggs"></div><figcaption>Daily collection</figcaption></figure>
+      <figure><div class="scene" data-s="feeder"></div><figcaption>Feeding time</figcaption></figure>
+      <figure class="w"><div class="scene" data-s="worker"></div><figcaption>Daily flock checks</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec promise">
+  <div class="wrap">
+    <h2>Our promise to you.</h2>
+    <blockquote>"If we wouldn't serve it at our own table, it doesn't leave our farm. Every chick, every egg and every chicken carries our name, so we make sure it's worth it."</blockquote>
+    <cite>The Elite Poultry Hub team <span>· Farm owners</span></cite>
+  </div>
+</section>
+
+<section class="sec cream" id="contact" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Contact</span><h2>Get in touch.</h2><p class="lead">Have a question or ready to order? Send us a message and we'll confirm price and delivery.</p></div>
+    <div class="contact">
+      <form id="form" novalidate>
+        <h3>Send us your order</h3>
+        <p>We'll reply on WhatsApp or by phone.</p>
+        <label>Your name<input id="f-name" required autocomplete="name"></label>
+        <label>Phone / WhatsApp<input id="f-phone" type="tel" required autocomplete="tel"></label>
+        <label>Product<select id="f-prod"></select></label>
+        <label>Quantity<input id="f-qty" type="number" min="1" value="1" inputmode="numeric"></label>
+        <label class="full">Delivery area<input id="f-area" placeholder="Suburb or town"></label>
+        <label class="full">Message<textarea id="f-notes" placeholder="Preferred day, collection or delivery, questions…"></textarea></label>
+        <div class="full"><button class="btn" type="submit">Prepare my order →</button></div>
+        <div class="done" id="done" role="status"><b>Your order is ready to send</b><pre id="sum"></pre><div class="row"><a class="btn sm" id="wa" href="#">Send on WhatsApp</a><button type="button" class="btn out sm" id="cp">Copy order</button></div></div>
+      </form>
+      <aside class="cinfo">
+        <h3>Contact information</h3>
+        <dl>
+          <div><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><dl><dt>Call or WhatsApp</dt><dd>+263 77 123 4567</dd></dl></div>
+          <div><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><dl><dt>Email</dt><dd>orders@elitepoultryhub.co.zw</dd></dl></div>
+          <div><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><dl><dt>Farm</dt><dd>Plot 12, Farm Road, Harare</dd></dl></div>
+          <div><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD60A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><dl><dt>Opening hours</dt><dd>Mon – Sat, 7:00 – 17:00</dd></dl></div>
+        </dl>
+        <small>Sample contact details — replace with your real phone, email and address.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><img class="flogo" src="logo-clear.png" alt="Elite Poultry Hub"><p>Healthy chicks, birds, fresh eggs and chicken, raised with care and delivered with pride.</p></div>
+      <div><h4>Quick links</h4><ul><li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#farm">Our farm</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Products</h4><ul id="fl"></ul></div>
+      <div><h4>Contact</h4><ul><li>+263 77 123 4567</li><li>orders@elitepoultryhub.co.zw</li><li>Plot 12, Farm Road, Harare</li><li>Mon – Sat, 7:00 – 17:00</li></ul></div>
+    </div>
+    <div class="fb"><span>© 2026 Elite Poultry Hub. All rights reserved.</span><span>Fresh. Natural. Elite.</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const P=[
+ {id:'chicks',name:'Day-old chicks',s:'chicks',txt:'Vaccinated broiler and layer chicks, ready to start your flock strong.',u:'Per chick or by the box'},
+ {id:'broilers',name:'Live broilers',s:'broilers',txt:'Healthy, well-fed birds at market weight for resale, events and the table.',u:'Single birds or bulk'},
+ {id:'layers',name:'Point-of-lay hens',s:'layers',txt:'Young hens about to start laying, so your eggs begin within weeks.',u:'Ready to lay'},
+ {id:'eggs',name:'Fresh farm eggs',s:'eggs',txt:'Collected daily, checked by hand and packed in clean trays of 30.',u:'Trays of 30'},
+ {id:'dressed',name:'Dressed chicken',s:'dressed',txt:'Cleanly processed and chilled, whole or in portions, ready to cook.',u:'Whole or portions'},
+ {id:'feed',name:'Feeds & supplies',s:'feeder',txt:'Starter, grower, finisher and layer feeds, plus drinkers and feeders.',u:'For every stage'}
+];
+const $=s=>document.querySelector(s);
+const ALT={freerange:'Free-range hens on green pasture',worker:'Farm worker checking a broiler flock',chicks:'Day-old yellow chicks',broilers:'Healthy white broilers at a feeder',eggs:'Brown eggs in a tray',hatchery:'Hatchery worker beside egg incubator racks',layers:'Brown laying hens at the feed trough','broiler-house':'Clean broiler house with feeder lines',feeder:'Hens gathered around a feeder',dressed:'Whole raw dressed chicken on a wooden board'};
+$('#pg').innerHTML=P.map(p=>`<article class="pc"><div class="scene" data-s="${p.s}"></div><div class="bd"><small>${p.u}</small><h3>${p.name}</h3><p>${p.txt}</p><button class="btn sm" data-id="${p.id}">Order now →</button></div></article>`).join('');
+document.querySelectorAll('.scene[data-s]').forEach((el,i)=>{el.innerHTML=`<img src="${el.dataset.s}.jpg" alt="${ALT[el.dataset.s]}"${i>1?' loading="lazy"':''}>`});
+$('#f-prod').innerHTML=P.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+$('#fl').innerHTML=P.map(p=>`<li><a href="#products">${p.name}</a></li>`).join('');
+
+const hdr=$('#hdr'),menu=$('#menu');
+menu.addEventListener('click',()=>{const o=hdr.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+hdr.addEventListener('click',e=>{if(e.target.closest('nav a'))hdr.classList.remove('open')});
+$('#pg').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;$('#f-prod').value=b.dataset.id;$('#contact').scrollIntoView();$('#f-name').focus({preventScroll:true})});
+
+const WA='263771234567';let msg='';
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#f-name'),ph=$('#f-phone');
+  [n,ph].forEach(f=>f.style.borderColor=f.value.trim()?'':'#d61f1f');
+  if(!n.value.trim()||!ph.value.trim()){(n.value.trim()?ph:n).focus();return}
+  const prod=P.find(p=>p.id===$('#f-prod').value).name,area=$('#f-area').value.trim(),notes=$('#f-notes').value.trim();
+  msg=`Hello Elite Poultry Hub! I'd like to order:\n• ${prod} × ${$('#f-qty').value||1}\nName: ${n.value.trim()}\nPhone: ${ph.value.trim()}`+(area?`\nDelivery area: ${area}`:'')+(notes?`\nMessage: ${notes}`:'');
+  $('#sum').textContent=msg;
+  $('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  $('#done').classList.add('show');
+});
+$('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg);$('#cp').textContent='Copied ✓'}catch(_){$('#cp').textContent='Select & copy above'}setTimeout(()=>$('#cp').textContent='Copy order',1800)});
+}
+</script>
+</body>
+</html>
